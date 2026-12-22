@@ -125,12 +125,9 @@ export async function getCounts(filters: Filters): Promise<Counts> {
   return row ?? emptyCounts();
 }
 
-export async function getEntries(
-  filters: Filters,
-  { limit = PAGE_SIZE, offset = 0 } = {},
-): Promise<Entry[]> {
-  const user = await requireUser();
-  return db
+/** Matching entries, newest first. */
+const selectEntries = (leadId: string, filters: Filters) =>
+  db
     .select({
       id: feedback.id,
       memberId: feedback.memberId,
@@ -141,10 +138,21 @@ export async function getEntries(
     })
     .from(feedback)
     .innerJoin(member, eq(feedback.memberId, member.id))
-    .where(where(user.id, filters))
-    .orderBy(desc(feedback.occurredOn), desc(feedback.createdAt), desc(feedback.id))
-    .limit(limit)
-    .offset(offset);
+    .where(where(leadId, filters))
+    .orderBy(desc(feedback.occurredOn), desc(feedback.createdAt), desc(feedback.id));
+
+export async function getEntries(
+  filters: Filters,
+  { limit = PAGE_SIZE, offset = 0 } = {},
+): Promise<Entry[]> {
+  const user = await requireUser();
+  return selectEntries(user.id, filters).limit(limit).offset(offset);
+}
+
+/** Every matching entry, for exports. */
+export async function getAllEntries(filters: Filters): Promise<Entry[]> {
+  const user = await requireUser();
+  return selectEntries(user.id, filters);
 }
 
 /** Counts per day, week or month, including empty ones, from a period's start to now. */

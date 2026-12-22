@@ -15,6 +15,12 @@ function toQuery(values: Record<string, unknown>) {
   return params.toString();
 }
 
+const FORM_ID = "feedback-filters";
+
+/** The filters on screen, as a query string, even while their results are still loading. */
+export const shownFilters = () =>
+  toQuery(Object.fromEntries(new FormData(document.getElementById(FORM_ID) as HTMLFormElement)));
+
 function fill(form: HTMLFormElement, params: URLSearchParams) {
   for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]")) {
     input.value = params.get(input.name) ?? "";
@@ -55,6 +61,7 @@ export function FilterBar({ members, filters }: { members: Member[]; filters: Fi
   return (
     <form
       ref={form}
+      id={FORM_ID}
       aria-label="Filters"
       aria-busy={pending}
       className="panel grid grid-cols-2 gap-3 p-4 lg:grid-cols-[1.6fr_1.2fr_1fr_1fr_1fr_auto] lg:items-end"

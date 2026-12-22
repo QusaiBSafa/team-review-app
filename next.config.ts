@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  // PDFKit reads its own data files from disk, so it can't be bundled.
+  serverExternalPackages: ["pdfkit"],
+  outputFileTracingIncludes: {
+    "/api/feedback/export": ["./src/assets/fonts/*"],
+  },
   async headers() {
     return [
       {

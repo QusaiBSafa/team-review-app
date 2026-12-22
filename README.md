@@ -2,6 +2,8 @@
 
 A private feedback log for team leads. Add your team, write a quick positive, negative or neutral note when something happens, and look back at anyone's history before a one-to-one or a review.
 
+**Export** on the All feedback page downloads everything that matches the filters as a PDF or CSV: positive entries first, then negative, then notes.
+
 ## Run it locally
 
 You need Node.js 22 or newer and a PostgreSQL database.
@@ -30,6 +32,7 @@ npm run dev
 
 - `src/lib/queries.ts` holds every read and `src/lib/actions.ts` every write. Each one starts from the signed-in lead, so leads only reach their own data.
 - `src/lib/auth.ts` sets up email and password login with Better Auth.
+- `src/lib/export/` builds the PDF and CSV files. PDFKit draws the PDF, and `pdf-text.ts` handles Arabic and mixed lines. The fonts are in `src/assets/fonts/`, under the SIL Open Font License.
 - `src/components/workspace.tsx` owns the add and edit windows, which open over any screen.
 
 ## Deployment

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CountLine } from "@/components/counts";
 import { EntryList } from "@/components/entry-list";
+import { ExportMenu } from "@/components/export-menu";
 import { FilterBar } from "@/components/filter-bar";
 import { Pagination } from "@/components/pagination";
 import { getCounts, getEntries, getMembers, PAGE_SIZE, parseFilters } from "@/lib/queries";
@@ -36,7 +37,10 @@ export default async function FeedbackPage({ searchParams }: PageProps<"/feedbac
       <section className="panel mt-5 p-5 sm:p-7" aria-label="Results">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <p className="font-semibold" role="status">{total} {total === 1 ? "entry" : "entries"}</p>
-          <CountLine counts={counts} />
+          <div className="max-sm:order-last max-sm:w-full sm:ml-auto">
+            <CountLine counts={counts} />
+          </div>
+          <ExportMenu disabled={total === 0} />
         </div>
         {entries.length > 0 ? (
           <EntryList entries={entries} byMonth />
