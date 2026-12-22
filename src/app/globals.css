@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #14213d;
+  --color-ink-soft: #1f3056;
+  --color-muted: #56617a;
+  --color-line: #dce1ea;
+  --color-canvas: #eff2f7;
+  --color-sun: #ffc233;
+  --color-sun-deep: #f5b210;
+  --color-positive: #0e8a6d;
+  --color-positive-ink: #08634e;
+  --color-positive-soft: #dcf3ec;
+  --color-negative: #d9542b;
+  --color-negative-ink: #9c3413;
+  --color-negative-soft: #fde8e0;
+  --color-note: #6b7690;
+  --color-note-ink: #46506a;
+  --color-note-soft: #e6eaf2;
+
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-alexandria), system-ui, sans-serif;
+
+  --shadow-lift: 0 24px 60px -12px rgb(20 33 61 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(20 33 61 / 0.5);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:opacity-60;
+}
+@utility btn-sun {
+  @apply bg-sun text-ink hover:bg-sun-deep;
+}
+@utility btn-ink {
+  @apply bg-ink text-white hover:bg-ink-soft;
+}
+@utility btn-quiet {
+  @apply border border-line bg-white text-ink hover:border-muted;
+}
+@utility field {
+  /* 16px text stops iOS from zooming in on focus. */
+  @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 text-base text-ink placeholder:text-muted focus-visible:border-ink focus-visible:outline-1 focus-visible:outline-offset-0 sm:text-sm;
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: rise 160ms ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
 }

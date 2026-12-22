@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Review
 
-## Getting Started
+A private feedback log for team leads. Add your team, write a quick positive, negative or neutral note when something happens, and look back at anyone's history before a one-to-one or a review.
 
-First, run the development server:
+## Run it locally
+
+You need Node.js 22 or newer and a PostgreSQL database.
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in both values
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `DATABASE_URL_UNPOOLED` | Optional direct connection, used for migrations. Neon sets it on Vercel |
+| `BETTER_AUTH_SECRET` | Random secret that signs sessions. Create one with `openssl rand -base64 32` |
+| `APP_HOST` | Only for a custom domain, for example `feedback.example.com` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run typecheck` and `npm run lint` check the code.
+- `npm run db:generate` writes a new migration after you edit `src/db/schema.ts`.
+- `npm run test:e2e` walks through the app in Chrome. Start it first with `npm run build && npm start`, using a throwaway database.
 
-## Learn More
+## How it is put together
 
-To learn more about Next.js, take a look at the following resources:
+- `src/lib/queries.ts` holds every read and `src/lib/actions.ts` every write. Each one starts from the signed-in lead, so leads only reach their own data.
+- `src/lib/auth.ts` sets up email and password login with Better Auth.
+- `src/components/workspace.tsx` owns the add and edit windows, which open over any screen.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel deploys the `main` branch. Production builds apply new migrations from `drizzle/` before building. Preview builds never change the database.
