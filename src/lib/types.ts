@@ -14,6 +14,7 @@ export type Member = {
   name: string;
   role: string;
   startDate: string | null;
+  jiraAccountId: string | null;
   archived: boolean;
 };
 

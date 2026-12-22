@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, List, LogOut, Users } from "lucide-react";
+import { LayoutDashboard, Link2, List, LogOut, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/team", label: "Team", icon: Users },
   { href: "/feedback", label: "All feedback", icon: List },
+  { href: "/jira", label: "Jira", icon: Link2 },
 ];
 
 function LogOutButton({ className }: { className: string }) {
@@ -77,7 +78,7 @@ export function Nav({ name, email, hasTeam }: { name: string; email: string; has
       </header>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         {LINKS.map(({ href, label, icon: Icon }) => (
           <Link

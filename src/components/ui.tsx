@@ -53,3 +53,12 @@ export function Logo({ className = "" }: { className?: string }) {
     </span>
   );
 }
+
+export function FormError({ children }: { children: string }) {
+  if (!children) return null;
+  return (
+    <p role="alert" className="rounded-xl bg-negative-soft px-4 py-3 text-sm font-medium text-negative-ink">
+      {children}
+    </p>
+  );
+}

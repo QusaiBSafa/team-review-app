@@ -73,6 +73,7 @@ const memberColumns = {
   name: member.name,
   role: member.role,
   startDate: member.startDate,
+  jiraAccountId: member.jiraAccountId,
   archived: sql<boolean>`${member.archivedAt} is not null`,
 };
 

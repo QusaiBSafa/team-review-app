@@ -17,6 +17,9 @@
   --color-note: #6b7690;
   --color-note-ink: #46506a;
   --color-note-soft: #e6eaf2;
+  --color-qa: #2f5fc4;
+  --color-qa-ink: #244a9c;
+  --color-qa-soft: #e3eafa;
 
   --font-sans: var(--font-plex), system-ui, sans-serif;
   --font-display: var(--font-alexandria), system-ui, sans-serif;

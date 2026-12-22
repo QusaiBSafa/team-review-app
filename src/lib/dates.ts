@@ -20,6 +20,10 @@ export function localToday() {
   return toISO(new Date(now.getTime() - now.getTimezoneOffset() * 60_000));
 }
 
+/** The calendar day of a moment in a given time zone. */
+export const toLocalISO = (at: Date | number, timeZone: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+
 export const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 

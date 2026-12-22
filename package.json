@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
-    "test:e2e": "node tests/e2e.mjs"
+    "test": "node --test tests/jira-stats.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:e2e:jira": "node tests/jira-e2e.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.31",
